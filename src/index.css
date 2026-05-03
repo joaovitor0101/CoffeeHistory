@@ -1,0 +1,606 @@
+/* ============================================
+   CAFÉ ORIGINS — Design System
+   ============================================ */
+
+/* --- CSS Variables --- */
+:root {
+  /* Coffee Palette */
+  --coffee-dark: #1a0e0a;
+  --coffee-darker: #0d0705;
+  --coffee-bean: #3c1a0e;
+  --coffee-medium: #6f4e37;
+  --coffee-cream: #c4a882;
+  --coffee-gold: #d4a84b;
+  --coffee-green: #2d5a27;
+  --coffee-green-light: #4a8a3f;
+  --coffee-soil: #3b2f2f;
+  --coffee-red: #8b2500;
+
+  /* Text */
+  --text-light: #f5f0eb;
+  --text-muted: #a89888;
+  --text-accent: #d4a84b;
+
+  /* Fonts */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-accent: 'Cormorant Garamond', Georgia, serif;
+
+  /* Spacing */
+  --section-padding: clamp(2rem, 5vw, 6rem);
+
+  /* Transitions */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* --- Reset --- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--coffee-darker);
+}
+
+/* --- Custom Scrollbar --- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--coffee-darker);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--coffee-bean);
+  border-radius: 10px;
+  border: 2px solid var(--coffee-darker);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--coffee-gold);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--coffee-bean) var(--coffee-darker);
+}
+
+body {
+  font-family: var(--font-body);
+  background: transparent;
+  color: var(--text-light);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* --- Media Backgrounds Container --- */
+.media-backgrounds {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--coffee-darker);
+}
+
+.media-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
+  overflow: hidden;
+}
+
+.media-bg--visible {
+  opacity: 1;
+}
+
+/* --- Image Layer (crossfade individual) --- */
+.image-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  will-change: opacity;
+}
+
+.image-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Vinheta sobre o fundo para legibilidade do texto */
+.media-backgrounds::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at center, transparent 30%, rgba(13, 7, 5, 0.45) 100%),
+    linear-gradient(to bottom, rgba(13, 7, 5, 0.15) 0%, transparent 20%, transparent 80%, rgba(13, 7, 5, 0.3) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* --- Scroll Content (overlay com seções) --- */
+.scroll-content {
+  position: relative;
+  z-index: 2;
+}
+
+.scroll-section {
+  width: 100%;
+  position: relative;
+}
+
+/* Container sticky: mantém o texto fixo enquanto o scroll rola a seção */
+.scroll-section-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+/* --- Loading Screen --- */
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: var(--coffee-darker);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  transition: opacity 0.8s var(--ease-out-expo), visibility 0.8s;
+}
+
+.loading-screen.loaded {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loading-bean {
+  width: 40px;
+  height: 56px;
+  background: var(--coffee-medium);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  position: relative;
+  animation: beanPulse 1.5s ease-in-out infinite;
+}
+
+.loading-bean::after {
+  content: '';
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 40%;
+  background: var(--coffee-dark);
+  border-radius: 2px;
+}
+
+.loading-text {
+  font-family: var(--font-accent);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--text-muted);
+  margin-top: 1.5rem;
+  letter-spacing: 0.1em;
+}
+
+@keyframes beanPulse {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.7; }
+  50% { transform: scale(1.1) rotate(5deg); opacity: 1; }
+}
+
+/* ============================================
+   SECTION OVERLAYS
+   ============================================ */
+
+.section-overlay {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: var(--section-padding);
+}
+
+.section-overlay--center {
+  justify-content: center;
+}
+
+.section-overlay--right {
+  justify-content: flex-end;
+}
+
+.section-overlay > * {
+  pointer-events: auto;
+}
+
+/* --- Section Content Wrapper --- */
+.section-content {
+  max-width: 560px;
+  opacity: 1;
+  transform: translateY(0);
+  background: radial-gradient(ellipse at center, rgba(13, 7, 5, 0.82) 0%, rgba(13, 7, 5, 0.5) 50%, transparent 100%);
+  padding: 2.5rem;
+  border-radius: 12px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Positioning variants */
+.section-content--left {
+  margin-right: auto;
+}
+
+.section-content--right {
+  margin-left: auto;
+  text-align: right;
+}
+
+.section-content--center {
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* --- Typography --- */
+.section-label {
+  font-family: var(--font-accent);
+  font-size: clamp(0.75rem, 1.2vw, 0.9rem);
+  font-style: italic;
+  color: var(--coffee-gold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-light);
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.section-title--hero {
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  margin-bottom: 1.5rem;
+}
+
+.section-subtitle {
+  font-family: var(--font-accent);
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-style: italic;
+  color: var(--coffee-cream);
+  margin-bottom: 1.5rem;
+  line-height: 1.4;
+}
+
+.section-text {
+  font-family: var(--font-body);
+  font-size: clamp(0.9rem, 1.1vw, 1.05rem);
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 1.25rem;
+  font-weight: 300;
+}
+
+.section-detail {
+  font-family: var(--font-accent);
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--coffee-gold);
+  opacity: 0.7;
+  letter-spacing: 0.05em;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(212, 168, 75, 0.15);
+}
+
+/* --- Divider Line --- */
+.section-divider {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--coffee-gold), transparent);
+  margin-bottom: 1.5rem;
+  border: none;
+}
+
+.section-content--right .section-divider {
+  margin-left: auto;
+  background: linear-gradient(270deg, var(--coffee-gold), transparent);
+}
+
+.section-content--center .section-divider {
+  margin-left: auto;
+  margin-right: auto;
+  background: linear-gradient(90deg, transparent, var(--coffee-gold), transparent);
+  width: 100px;
+}
+
+/* --- CTA Button --- */
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-accent);
+  font-size: 1.1rem;
+  font-style: italic;
+  letter-spacing: 0.1em;
+  color: var(--coffee-dark);
+  background: linear-gradient(135deg, var(--coffee-gold), var(--coffee-cream));
+  border: none;
+  padding: 1rem 2.5rem;
+  border-radius: 2px;
+  cursor: pointer;
+  text-decoration: none;
+  margin-top: 2rem;
+  transition: transform 0.4s var(--ease-out-expo),
+              box-shadow 0.4s var(--ease-out-expo);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.6s var(--ease-out-expo);
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(212, 168, 75, 0.3);
+}
+
+.cta-button:hover::before {
+  left: 100%;
+}
+
+.cta-arrow {
+  font-size: 1.3rem;
+  transition: transform 0.3s var(--ease-out-expo);
+}
+
+.cta-button:hover .cta-arrow {
+  transform: translateX(4px);
+}
+
+/* --- Scroll Indicator --- */
+.scroll-indicator {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 10;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.scroll-indicator.hidden {
+  opacity: 0;
+}
+
+.scroll-indicator-text {
+  font-family: var(--font-accent);
+  font-size: 0.7rem;
+  font-style: italic;
+  color: var(--text-muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.scroll-indicator-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--coffee-gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+/* --- Progress Bar --- */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--coffee-bean), var(--coffee-gold), var(--coffee-cream));
+  z-index: 100;
+  transform-origin: left;
+  transition: transform 0.1s linear;
+}
+
+/* --- Side Dots Indicator --- */
+.side-dots {
+  position: fixed;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.side-dot {
+  width: 24px;
+  height: 24px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+}
+
+.side-dot.active {
+  opacity: 1;
+}
+
+.side-dot-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.15);
+  stroke-width: 2;
+}
+
+.side-dot-fill {
+  fill: none;
+  stroke: var(--coffee-gold);
+  stroke-width: 2;
+  stroke-dasharray: 62.83; /* 2 * PI * 10 */
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  transition: stroke-dashoffset 0.1s linear;
+}
+
+/* Bolinha interna estática para quando não está ativo */
+.side-dot::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.side-dot.active::after {
+  background: var(--coffee-gold);
+  transform: scale(0); /* Hide inner dot when active to show only the ring, or keep it? */
+}
+
+/* ============================================
+   IMAGE SEQUENCE & VIDEO SCRUB PLAYERS
+   ============================================ */
+
+.image-sequence-container,
+.video-scrub-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  background: var(--coffee-darker);
+}
+
+.image-sequence-loading {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 5;
+}
+
+.image-sequence-loading-bar {
+  width: 200px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.image-sequence-loading-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--coffee-gold), var(--coffee-cream));
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+
+.image-sequence-loading-text {
+  font-family: var(--font-accent);
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  .section-content {
+    max-width: 100%;
+  }
+
+  .section-content--right {
+    text-align: left;
+    margin-left: 0;
+  }
+
+  .section-content--right .section-divider {
+    margin-left: 0;
+    background: linear-gradient(90deg, var(--coffee-gold), transparent);
+  }
+
+  .section-overlay {
+    padding: 1.5rem;
+    align-items: flex-end;
+    padding-bottom: 4rem;
+  }
+
+  .cta-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-title--hero {
+    font-size: 2.5rem;
+  }
+}
