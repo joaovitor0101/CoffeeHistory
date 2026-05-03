@@ -11,39 +11,41 @@ import CupSection from './sections/CupSection'
    - images: array de caminhos (transição em ordem)
    - pages: quantas "viewports" de scroll essa seção ocupa
    ============================================================ */
+const basePath = import.meta.env.BASE_URL || '/'
+
 const SECTIONS = [
   {
     id: 'hero',
-    images: ['/frames/hero/Semente.png'],
+    images: [`${basePath}frames/hero/Semente.png`],
     pages: 1,
   },
   {
     id: 'planting',
     images: [
-      '/frames/planting/sementeplantando.png',
-      '/frames/planting/cafeplantado.png',
+      `${basePath}frames/planting/sementeplantando.png`,
+      `${basePath}frames/planting/cafeplantado.png`,
     ],
     pages: 3,
   },
   {
     id: 'germination',
     images: [
-      '/frames/germination/germinando1.png',
-      '/frames/germination/germinando2.png',
+      `${basePath}frames/germination/germinando1.png`,
+      `${basePath}frames/germination/germinando2.png`,
     ],
     pages: 3,
   },
   {
     id: 'tree',
-    images: ['/frames/tree/pecafe.png'],
+    images: [`${basePath}frames/tree/pecafe.png`],
     pages: 2,
   },
   {
     id: 'cup',
     images: [
-      '/frames/cup/cadecaindo1.png',
-      '/frames/cup/cafecaindo2.png',
-      '/frames/cup/cafecaindo3.png',
+      `${basePath}frames/cup/cadecaindo1.png`,
+      `${basePath}frames/cup/cafecaindo2.png`,
+      `${basePath}frames/cup/cafecaindo3.png`,
     ],
     pages: 4,
   },
